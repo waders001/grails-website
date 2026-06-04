@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Grails Inc.</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            background: #0a0a0a;
+            border: 1px solid #1c1c1c;
+            border-radius: 28px;
+            padding: 2.5rem;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            background: #121212;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: white;
+            color: black;
+            padding: 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            border: none;
+        }
+        
+        .auth-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #1a1a1a;
+        }
+        
+        .auth-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .auth-links a:hover {
+            color: white;
+        }
+        
+        .error-message {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff8888;
+            padding: 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4caf50;
+            color: #8bc34a;
+            padding: 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .back-home {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .back-home a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .back-home a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="tag mono">✦ JOIN THE GRAILS ✦</div>
+                <h1>CREATE ACCOUNT</h1>
+                <p style="color: #666; font-size: 0.85rem;">Sign up to manage your account</p>
+            </div>
+            
+            <form class="login-form" id="registerForm">
+                <div id="errorMsg" class="error-message" style="display: none;"></div>
+                <div id="successMsg" class="success-message" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <input type="text" id="fullName" placeholder="FULL NAME" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="USERNAME" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="EMAIL" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="PASSWORD" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" placeholder="CONFIRM PASSWORD" required>
+                </div>
+                <button type="submit" class="login-btn">↝ CREATE ACCOUNT</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="login.html">✧ BACK TO LOGIN</a>
+                <a href="forgot-password.html">✧ FORGOT PASSWORD?</a>
+            </div>
+            
+            <div class="back-home">
+                <a href="index.html">← BACK TO HOME</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        const form = document.getElementById('registerForm');
+        const errorDiv = document.getElementById('errorMsg');
+        const successDiv = document.getElementById('successMsg');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Hide previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            
+            // Validation
+            if (!fullName || !username || !email || !password) {
+                errorDiv.textContent = 'Please fill in all fields';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 4) {
+                errorDiv.textContent = 'Password must be at least 4 characters';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Check if username exists
+            const users = getUsers();
+            if (users.find(u => u.username === username)) {
+                errorDiv.textContent = 'Username already exists. Please choose another.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Create user (default role is 'staff')
+            const result = createUser(username, email, password, 'staff', fullName);
+            
+            if (result.success) {
+                successDiv.textContent = 'Account created successfully! Redirecting to login...';
+                successDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

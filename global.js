@@ -8,6 +8,7 @@ function loadHeader() {
         <a href="index.html">HOME</a>
         <a href="catalog.html" class="buy-link">🛒 BUY</a>
         <a href="index.html#sell-trade">SELL/TRADE</a>
+        <a href="login.html" id="authLink">LOGIN</a>
       </div>
     </div>
   `;
@@ -36,5 +37,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const footerDiv = document.createElement('div');
     footerDiv.innerHTML = loadFooter();
     container.appendChild(footerDiv);
+  }
+
+  // Update auth link after header is injected
+  if (typeof updateAuthLink === 'function') {
+    updateAuthLink();
   }
 });

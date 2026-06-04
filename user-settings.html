@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Grails Inc.</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .settings-card {
+            background: #0a0a0a;
+            border: 1px solid #1c1c1c;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .settings-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .settings-header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .info-label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .info-value {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .role-admin {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff6666;
+        }
+        
+        .role-manager {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .role-staff {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            background: #1a1a1a;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #2a2a2a;
+        }
+        
+        .action-btn.danger {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff8888;
+        }
+        
+        .action-btn.danger:hover {
+            background: rgba(255, 68, 68, 0.3);
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="settings-container">
+            <div class="tag mono">✦ MY ACCOUNT ✦</div>
+            
+            <div class="settings-card">
+                <div class="settings-header">
+                    <h2>PROFILE INFORMATION</h2>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Username</span>
+                    <span class="info-value" id="profileUsername">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value" id="profileFullName">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="profileEmail">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Role</span>
+                    <span class="info-value" id="profileRole">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Member Since</span>
+                    <span class="info-value" id="profileCreated">-</span>
+                </div>
+            </div>
+            
+            <div class="settings-card">
+                <div class="settings-header">
+                    <h2>ACCOUNT ACTIONS</h2>
+                </div>
+                <div class="action-buttons">
+                    <a href="change-password.html" class="action-btn">✧ CHANGE PASSWORD</a>
+                    <a href="#" onclick="logout(); return false;" class="action-btn danger">✧ LOGOUT</a>
+                </div>
+            </div>
+            
+            <a href="index.html" class="back-link">← BACK TO HOME</a>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        // Redirect if not logged in
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+        
+        const currentUser = getCurrentUser();
+        const users = getUsers();
+        const userData = users.find(u => u.id === currentUser.id);
+        
+        if (userData) {
+            document.getElementById('profileUsername').textContent = userData.username;
+            document.getElementById('profileFullName').textContent = userData.fullName || 'Not set';
+            document.getElementById('profileEmail').textContent = userData.email;
+            
+            const roleSpan = document.getElementById('profileRole');
+            const role = userData.role;
+            roleSpan.innerHTML = `<span class="role-badge role-${role}">${role.toUpperCase()}</span>`;
+            
+            const createdDate = new Date(userData.createdAt).toLocaleDateString();
+            document.getElementById('profileCreated').textContent = createdDate;
+        }
+    </script>
+</body>
+</html>

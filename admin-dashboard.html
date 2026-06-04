@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Grails Inc.</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: #0a0a0a;
+            border: 1px solid #1c1c1c;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+        
+        .users-table {
+            background: #0a0a0a;
+            border: 1px solid #1c1c1c;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+        
+        .users-table table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        .users-table th,
+        .users-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .users-table th {
+            color: #888;
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .role-admin {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff6666;
+        }
+        
+        .role-manager {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .role-staff {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .action-btn {
+            background: #1a1a1a;
+            border: none;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-right: 0.5rem;
+        }
+        
+        .action-btn.danger {
+            color: #ff8888;
+        }
+        
+        .add-user-form {
+            background: #0a0a0a;
+            border: 1px solid #1c1c1c;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logout-btn {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .logout-btn:hover {
+            background: #2a2a2a;
+        }
+        
+        .back-home-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        
+        .back-home-btn:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BACK BUTTON ADDED HERE -->
+        <a href="index.html" class="back-home-btn">← BACK TO HOME</a>
+        
+        <div class="dashboard-header">
+            <div>
+                <div class="tag mono">✦ ADMIN DASHBOARD ✦</div>
+                <h1 style="font-size: 2rem;">USER MANAGEMENT</h1>
+            </div>
+            <div>
+                <span id="adminName" style="margin-right: 1rem;"></span>
+                <a href="#" onclick="logout(); return false;" class="logout-btn">LOGOUT</a>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="adminCount">0</div>
+                <div class="stat-label">Admins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="managerCount">0</div>
+                <div class="stat-label">Managers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="staffCount">0</div>
+                <div class="stat-label">Staff</div>
+            </div>
+        </div>
+        
+        <div class="users-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Full Name</th>
+                        <th>Role</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="add-user-form">
+            <h3 style="margin-bottom: 1rem;">✧ ADD NEW USER</h3>
+            <form id="addUserForm">
+                <div class="form-row">
+                    <input type="text" id="newUsername" placeholder="Username" required>
+                    <input type="email" id="newEmail" placeholder="Email" required>
+                    <input type="text" id="newFullName" placeholder="Full Name" required>
+                </div>
+                <div class="form-row">
+                    <input type="password" id="newPassword" placeholder="Password" required>
+                    <select id="newRole" required>
+                        <option value="staff">Staff</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <button type="submit" class="action-btn">CREATE USER</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        // Redirect if not admin
+        if (!isAdmin()) {
+            window.location.href = 'index.html';
+        }
+        
+        function renderUserTable() {
+            const users = getUsers();
+            const currentUser = getCurrentUser();
+            const tbody = document.getElementById('usersTableBody');
+            
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('adminCount').textContent = users.filter(u => u.role === 'admin').length;
+            document.getElementById('managerCount').textContent = users.filter(u => u.role === 'manager').length;
+            document.getElementById('staffCount').textContent = users.filter(u => u.role === 'staff').length;
+            document.getElementById('adminName').textContent = currentUser.username;
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${user.fullName || '-'}</td>
+                    <td><span class="role-badge role-${user.role}">${user.role.toUpperCase()}</span></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                    <td>
+                        <button class="action-btn" onclick="promoteUser('${user.id}', 'manager')">→ Manager</button>
+                        <button class="action-btn danger" onclick="deleteUserAccount('${user.id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function promoteUser(userId, newRole) {
+            updateUser(userId, { role: newRole });
+            renderUserTable();
+        }
+        
+        function deleteUserAccount(userId) {
+            if (confirm('Delete this user?')) {
+                deleteUser(userId);
+                renderUserTable();
+            }
+        }
+        
+        document.getElementById('addUserForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const result = createUser(
+                document.getElementById('newUsername').value,
+                document.getElementById('newEmail').value,
+                document.getElementById('newPassword').value,
+                document.getElementById('newRole').value,
+                document.getElementById('newFullName').value
+            );
+            if (result.success) {
+                renderUserTable();
+                document.getElementById('addUserForm').reset();
+            } else {
+                alert(result.message);
+            }
+        });
+        
+        renderUserTable();
+    </script>
+</body>
+</html>
