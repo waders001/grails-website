@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grails Inc. | Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* PAGE-SPECIFIC CSS FOR CATALOG.HTML ONLY */
+    .product-card {
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+    }
+    
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #151515, #030303);
+      font-size: 2rem;
+      transition: all 0.2s;
+    }
+    
+    .product-card:hover .img-placeholder {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header will be injected here by global.js -->
+
+    <div class="catalog-header">
+      <h1>INVENTORY <span style="font-weight: 300;">CATALOG</span></h1>
+      <div class="inventory-count">◉ current stock · authentic only · in-store pickup</div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="jordan">JORDAN</button>
+      <button class="filter-btn" data-filter="yeezy">YEEZY</button>
+      <button class="filter-btn" data-filter="newbalance">NEW BALANCE</button>
+      <button class="filter-btn" data-filter="nike">NIKE</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+      <!-- Products will be loaded here via JavaScript -->
+    </div>
+
+    <!-- Footer will be injected here by global.js -->
+  </div>
+
+  <script src="global.js"></script>
+  <script>
+    // ============================================
+    // FULL INVENTORY DATABASE (Matching product.html IDs)
+    // ============================================
+    const inventory = [
+      // Air Jordan 4 Black Cat
+      { id: "black-cat-12", name: "Air Jordan 4 'Black Cat' 2025", size: "Men's 12", price: 315, brand: "jordan", sku: "FV5029-010", emoji: "🥷" },
+      { id: "black-cat-10.5", name: "Air Jordan 4 'Black Cat' 2025", size: "Men's 10.5", price: 320, brand: "jordan", sku: "FV5029-010", emoji: "🥷" },
+      { id: "black-cat-9", name: "Air Jordan 4 'Black Cat' 2025", size: "Men's 9", price: 305, brand: "jordan", sku: "FV5029-010", emoji: "🥷" },
+      
+      // Yeezy 350 V2 Onyx
+      { id: "yeezy-onyx-8", name: "Yeezy 350 V2 'Onyx'", size: "Men's 8", price: 260, brand: "yeezy", sku: "HQ4540", emoji: "🐉" },
+      { id: "yeezy-onyx-9.5", name: "Yeezy 350 V2 'Onyx'", size: "Men's 9.5", price: 265, brand: "yeezy", sku: "HQ4540", emoji: "🐉" },
+      { id: "yeezy-onyx-11", name: "Yeezy 350 V2 'Onyx'", size: "Men's 11", price: 270, brand: "yeezy", sku: "HQ4540", emoji: "🐉" },
+      
+      // New Balance 990v6
+      { id: "nb-990v6-10.5", name: "New Balance 990v6 'Grey'", size: "Men's 10.5", price: 185, brand: "newbalance", sku: "U990GR6", emoji: "🎨" },
+      { id: "nb-990v6-12", name: "New Balance 990v6 'Grey'", size: "Men's 12", price: 190, brand: "newbalance", sku: "U990GR6", emoji: "🎨" },
+      
+      // Travis Scott AJ1 Low
+      { id: "travis-9", name: "Air Jordan 1 Low 'Olive' (Travis Scott)", size: "Men's 9", price: 520, brand: "jordan", sku: "DM7866-200", emoji: "🔥" },
+      { id: "travis-11", name: "Air Jordan 1 Low 'Olive' (Travis Scott)", size: "Men's 11", price: 545, brand: "jordan", sku: "DM7866-200", emoji: "🔥" },
+      
+      // Nike Dunk Low Panda
+      { id: "panda-8.5", name: "Nike Dunk Low 'Panda'", size: "Men's 8.5", price: 130, brand: "nike", sku: "DD1391-100", emoji: "🐼" },
+      { id: "panda-10", name: "Nike Dunk Low 'Panda'", size: "Men's 10", price: 135, brand: "nike", sku: "DD1391-100", emoji: "🐼" },
+      { id: "panda-12", name: "Nike Dunk Low 'Panda'", size: "Men's 12", price: 140, brand: "nike", sku: "DD1391-100", emoji: "🐼" },
+      
+      // Yeezy Slide Onyx
+      { id: "yeezy-slide-9", name: "Yeezy Slide 'Onyx'", size: "Men's 9", price: 95, brand: "yeezy", sku: "HQ6448", emoji: "🩴" },
+      { id: "yeezy-slide-11", name: "Yeezy Slide 'Onyx'", size: "Men's 11", price: 100, brand: "yeezy", sku: "HQ6448", emoji: "🩴" },
+      
+      // Air Jordan 3 Black Cement
+      { id: "black-cement-10", name: "Air Jordan 3 'Black Cement'", size: "Men's 10", price: 290, brand: "jordan", sku: "DN3707-010", emoji: "⚫" },
+      { id: "black-cement-12", name: "Air Jordan 3 'Black Cement'", size: "Men's 12", price: 300, brand: "jordan", sku: "DN3707-010", emoji: "⚫" }
+    ];
+
+    // ============================================
+    // Render Products Function
+    // ============================================
+    function renderProducts(brandFilter = "all") {
+      const grid = document.getElementById("catalogGrid");
+      if (!grid) return;
+
+      const filtered = brandFilter === "all" 
+        ? inventory 
+        : inventory.filter(item => item.brand === brandFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:#666; padding:3rem;">no sneakers found in this category — check back soon 🔥</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        // Use the EXACT ID from the inventory (matches product.html)
+        const productId = item.id;
+        
+        return `
+          <div class="product-card" onclick="location.href='product.html?id=${productId}'" style="cursor: pointer;">
+            <div class="product-img">
+              <div class="img-placeholder">
+                ${item.emoji}
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">${item.name}</div>
+              <div class="product-size">size ${item.size} · ${item.sku}</div>
+              <div class="product-price">$${item.price}</div>
+              <div class="inquiry-btn" style="pointer-events: none;">✧ VIEW DETAILS</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ============================================
+    // Set up filter buttons
+    // ============================================
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        renderProducts(filter);
+      });
+    });
+
+    // Initialize the catalog
+    renderProducts("all");
+  </script>
+</body>
+</html>

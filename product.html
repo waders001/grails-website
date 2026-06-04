@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grails Inc. | Product Detail</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .container {
+      max-width: 1200px;
+    }
+    
+    .real-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .main-image {
+      aspect-ratio: 1 / 1;
+      background: #080808;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .thumbnail {
+      width: 70px;
+      height: 70px;
+      background: #111;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid #2a2a2a;
+      transition: all 0.2s;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <script src="global.js"></script>
+    
+    <a href="catalog.html" class="back-link">← BACK TO CATALOG</a>
+
+    <div id="productContent">
+      <div style="text-align: center; padding: 3rem; color: #666;">Loading product...</div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // PRODUCT DATABASE WITH REAL IMAGES
+    // ============================================
+    const productDatabase = {
+      // ========== AIR JORDAN 4 BLACK CAT ==========
+      "black-cat-12": {
+        id: "black-cat-12",
+        name: "Air Jordan 4",
+        fullName: "Air Jordan 4 'Black Cat' 2025",
+        size: "Men's 12",
+        price: 315,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "FV5029-010",
+        releaseYear: 2025,
+        colorway: "Black / Black / Light Graphite",
+        description: "The Air Jordan 4 Retro 'Black Cat' features an all-black nubuck upper with matching mesh netting and lace wings. The sneaker commemorates Michael Jordan's 'Black Cat' nickname with tonal branding throughout. A visible Air unit in the heel provides lightweight cushioning.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/291/original/943882_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/292/original/943882_02.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/293/original/943882_03.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9", "Men's 10.5", "Men's 12"]
+      },
+      
+      "black-cat-10.5": {
+        id: "black-cat-10.5",
+        name: "Air Jordan 4",
+        fullName: "Air Jordan 4 'Black Cat' 2025",
+        size: "Men's 10.5",
+        price: 320,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "FV5029-010",
+        releaseYear: 2025,
+        colorway: "Black / Black / Light Graphite",
+        description: "The Air Jordan 4 Retro 'Black Cat' features an all-black nubuck upper with matching mesh netting and lace wings. The sneaker commemorates Michael Jordan's 'Black Cat' nickname with tonal branding throughout.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/291/original/943882_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/292/original/943882_02.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/293/original/943882_03.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9", "Men's 10.5", "Men's 12"]
+      },
+      
+      "black-cat-9": {
+        id: "black-cat-9",
+        name: "Air Jordan 4",
+        fullName: "Air Jordan 4 'Black Cat' 2025",
+        size: "Men's 9",
+        price: 305,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "FV5029-010",
+        releaseYear: 2025,
+        colorway: "Black / Black / Light Graphite",
+        description: "The Air Jordan 4 Retro 'Black Cat' features an all-black nubuck upper with matching mesh netting and lace wings.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/290/original/943882_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/291/original/943882_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/292/original/943882_02.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/087/092/293/original/943882_03.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9", "Men's 10.5", "Men's 12"]
+      },
+      
+      // ========== YEEZY 350 V2 ONYX ==========
+      "yeezy-onyx-8": {
+        id: "yeezy-onyx-8",
+        name: "Yeezy 350 V2",
+        fullName: "Yeezy 350 V2 'Onyx'",
+        size: "Men's 8",
+        price: 260,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "HQ4540",
+        releaseYear: 2024,
+        colorway: "Onyx / Onyx",
+        description: "The Yeezy 350 V2 'Onyx' features a Primeknit upper in a black-on-black color scheme. The sneaker includes a translucent side stripe and Boost cushioning in the midsole for comfort.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/223/original/715216_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/224/original/715216_02.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9.5", "Men's 11"]
+      },
+      
+      "yeezy-onyx-9.5": {
+        id: "yeezy-onyx-9.5",
+        name: "Yeezy 350 V2",
+        fullName: "Yeezy 350 V2 'Onyx'",
+        size: "Men's 9.5",
+        price: 265,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "HQ4540",
+        releaseYear: 2024,
+        colorway: "Onyx / Onyx",
+        description: "The Yeezy 350 V2 'Onyx' features a Primeknit upper in a black-on-black color scheme. The sneaker includes a translucent side stripe and Boost cushioning in the midsole for comfort.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/223/original/715216_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/224/original/715216_02.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9.5", "Men's 11"]
+      },
+      
+      "yeezy-onyx-11": {
+        id: "yeezy-onyx-11",
+        name: "Yeezy 350 V2",
+        fullName: "Yeezy 350 V2 'Onyx'",
+        size: "Men's 11",
+        price: 270,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "HQ4540",
+        releaseYear: 2024,
+        colorway: "Onyx / Onyx",
+        description: "The Yeezy 350 V2 'Onyx' features a Primeknit upper in a black-on-black color scheme.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/222/original/715216_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/223/original/715216_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/083/181/224/original/715216_02.png"
+          ]
+        },
+        availableSizes: ["Men's 8", "Men's 9.5", "Men's 11"]
+      },
+      
+      // ========== TRAVIS SCOTT AJ1 ==========
+      "travis-9": {
+        id: "travis-9",
+        name: "Air Jordan 1 Low",
+        fullName: "Travis Scott x Air Jordan 1 Low 'Olive'",
+        size: "Men's 9",
+        price: 520,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "DM7866-200",
+        releaseYear: 2023,
+        colorway: "Olive / Black / Sail",
+        description: "The Travis Scott x Air Jordan 1 Low features a premium suede and leather upper in olive and black with signature reversed Swoosh branding and Cactus Jack details.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/476/original/DM7866_200_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/476/original/DM7866_200_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/477/original/DM7866_200_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/478/original/DM7866_200_02.png"
+          ]
+        },
+        availableSizes: ["Men's 9", "Men's 11"]
+      },
+      
+      "travis-11": {
+        id: "travis-11",
+        name: "Air Jordan 1 Low",
+        fullName: "Travis Scott x Air Jordan 1 Low 'Olive'",
+        size: "Men's 11",
+        price: 545,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "DM7866-200",
+        releaseYear: 2023,
+        colorway: "Olive / Black / Sail",
+        description: "The Travis Scott x Air Jordan 1 Low features a premium suede and leather upper in olive and black.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/476/original/DM7866_200_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/476/original/DM7866_200_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/477/original/DM7866_200_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/073/583/478/original/DM7866_200_02.png"
+          ]
+        },
+        availableSizes: ["Men's 9", "Men's 11"]
+      },
+      
+      // ========== NEW BALANCE 990v6 ==========
+      "nb-990v6-10.5": {
+        id: "nb-990v6-10.5",
+        name: "New Balance 990v6",
+        fullName: "New Balance 990v6 'Grey'",
+        size: "Men's 10.5",
+        price: 185,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "U990GR6",
+        releaseYear: 2024,
+        colorway: "Grey / Grey",
+        description: "The New Balance 990v6 features a pigskin suede and mesh upper with a FuelCell midsole for enhanced cushioning. Made in the USA.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/861/original/U990GR6_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/861/original/U990GR6_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/862/original/U990GR6_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/863/original/U990GR6_02.png"
+          ]
+        },
+        availableSizes: ["Men's 10.5", "Men's 12"]
+      },
+      
+      "nb-990v6-12": {
+        id: "nb-990v6-12",
+        name: "New Balance 990v6",
+        fullName: "New Balance 990v6 'Grey'",
+        size: "Men's 12",
+        price: 190,
+        condition: "Deadstock (DS) - Brand New",
+        conditionType: "new",
+        sku: "U990GR6",
+        releaseYear: 2024,
+        colorway: "Grey / Grey",
+        description: "The New Balance 990v6 features a pigskin suede and mesh upper with a FuelCell midsole.",
+        images: {
+          main: "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/861/original/U990GR6_00.png",
+          thumbnails: [
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/861/original/U990GR6_00.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/862/original/U990GR6_01.png",
+            "https://image.goat.com/750/attachments/product_template_pictures/images/078/954/863/original/U990GR6_02.png"
+          ]
+        },
+        availableSizes: ["Men's 10.5", "Men's 12"]
+      }
+    };
+
+    // ============================================
+    // Get product ID from URL (clean it up)
+    // ============================================
+    function getProductIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      let id = params.get('id');
+      
+      // Clean up the ID - remove any extra suffixes
+      if (id) {
+        // Remove any "-mensXX" pattern at the end
+        id = id.replace(/-mens\d+(\.\d+)?$/, '');
+      }
+      
+      console.log("Looking for product ID:", id);
+      return id;
+    }
+
+    // ============================================
+    // Render product details with real images
+    // ============================================
+    function renderProduct(productId) {
+      const product = productDatabase[productId];
+      const container = document.getElementById('productContent');
+      
+      if (!product) {
+        console.log("Available IDs:", Object.keys(productDatabase));
+        container.innerHTML = `
+          <div style="text-align: center; padding: 3rem;">
+            <h2 style="color: #888;">Product not found</h2>
+            <p style="margin-top: 1rem;">The sneaker you're looking for might have sold out.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #555;">ID searched: ${productId}</p>
+            <a href="catalog.html" style="color: white; margin-top: 1rem; display: inline-block;">← Back to Catalog</a>
+          </div>
+        `;
+        return;
+      }
+      
+      // Generate size buttons
+      const sizeButtons = product.availableSizes.map(size => 
+        `<button class="size-btn" data-size="${size}">${size}</button>`
+      ).join('');
+      
+      // Generate thumbnail images with real image URLs
+      const thumbnails = product.images.thumbnails.map((thumbUrl, index) => 
+        `<div class="thumbnail" data-img-index="${index}">
+          <img src="${thumbUrl}" alt="View ${index + 1}" style="width:100%; height:100%; object-fit:cover;">
+         </div>`
+      ).join('');
+      
+      const conditionColor = product.conditionType === 'new' ? '#4caf50' : '#ff9800';
+      
+      container.innerHTML = `
+        <div class="product-detail">
+          <!-- LEFT: Gallery with real images -->
+          <div class="product-gallery">
+            <div class="main-image" id="mainImage">
+              <img src="${product.images.main}" alt="${product.fullName}" id="mainProductImage">
+            </div>
+            <div class="thumbnail-strip" id="thumbnailStrip">
+              ${thumbnails}
+            </div>
+          </div>
+          
+          <!-- RIGHT: Product Info -->
+          <div class="product-info-detail">
+            <div>
+              <div class="condition-badge" style="background: ${conditionColor}20; color: ${conditionColor}; margin-bottom: 1rem;">
+                ${product.condition}
+              </div>
+              <h1 class="product-title">${product.fullName}</h1>
+              <div class="product-subtitle">${product.name} · ${product.sku}</div>
+            </div>
+            
+            <div class="price-section">
+              <div class="price-label">CURRENT ASK</div>
+              <div class="price-value">$${product.price}</div>
+              <div style="font-size: 0.8rem; color: #666;">+ taxes & fees where applicable</div>
+            </div>
+            
+            <div class="sizing-section">
+              <div style="font-weight: 600; margin-bottom: 0.5rem;">SELECT SIZE</div>
+              <div class="size-grid" id="sizeGrid">
+                ${sizeButtons}
+              </div>
+              <div style="font-size: 0.75rem; color: #666; margin-top: 0.75rem;">
+                Size guide available in-store
+              </div>
+            </div>
+            
+            <button class="buy-now-btn" id="buyNowBtn">✧ BUY NOW · $${product.price}</button>
+            
+            <div class="details-list">
+              <li>
+                <span class="details-label">Condition</span>
+                <span class="details-value">${product.condition}</span>
+              </li>
+              <li>
+                <span class="details-label">SKU</span>
+                <span class="details-value">${product.sku}</span>
+              </li>
+              <li>
+                <span class="details-label">Release Year</span>
+                <span class="details-value">${product.releaseYear}</span>
+              </li>
+              <li>
+                <span class="details-label">Colorway</span>
+                <span class="details-value">${product.colorway}</span>
+              </li>
+              <li>
+                <span class="details-label">Location</span>
+                <span class="details-value">Castleton Square Mall · In-store pickup</span>
+              </li>
+            </div>
+            
+            <div style="background: #0a0a0a; border-radius: 16px; padding: 1rem; margin-top: 0.5rem;">
+              <p style="font-size: 0.85rem; color: #aaa; line-height: 1.5;">${product.description}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Size selection handler
+      const sizeBtns = document.querySelectorAll('.size-btn');
+      let selectedSize = product.size;
+      
+      sizeBtns.forEach(btn => {
+        if (btn.textContent === product.size) {
+          btn.classList.add('selected');
+        }
+        btn.addEventListener('click', () => {
+          sizeBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedSize = btn.textContent;
+        });
+      });
+      
+      // Thumbnail click handler - changes main image
+      const thumbElements = document.querySelectorAll('.thumbnail');
+      const mainImageImg = document.getElementById('mainProductImage');
+      thumbElements.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          const imgElement = thumb.querySelector('img');
+          if (imgElement && mainImageImg) {
+            mainImageImg.src = imgElement.src;
+          }
+        });
+      });
+      
+      // Buy now button
+      const buyBtn = document.getElementById('buyNowBtn');
+      if (buyBtn) {
+        buyBtn.addEventListener('click', () => {
+          window.location.href = `index.html#sell-trade?product=${encodeURIComponent(product.fullName)}&size=${selectedSize}`;
+        });
+      }
+    }
+
+    // Wait for header to load then render product
+    setTimeout(() => {
+      const productId = getProductIdFromUrl();
+      renderProduct(productId);
+    }, 100);
+  </script>
+</body>
+</html>

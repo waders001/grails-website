@@ -1,0 +1,592 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  color: #ededed;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;  /* ← THIS FIXES THE ALIGNMENT */
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+  display: inline-flex;  /* ← HELPS WITH BUTTON ALIGNMENT */
+  align-items: center;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.buy-link {
+  background: white;
+  color: black !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  /* No extra margin/padding needed now - flex alignment handles it */
+}
+
+/* Footer */
+.footer {
+  margin-top: 4rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #3c3c3c;
+  border-top: 1px solid #131313;
+  padding-top: 2rem;
+}
+
+/* Shared Components */
+.tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #aaaaaa;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #1f1f1f;
+  margin: 2rem 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.info-card {
+  background: #0a0a0a;
+  border: 1px solid #1c1c1c;
+  padding: 1.6rem;
+  border-radius: 24px;
+  transition: all 0.2s ease;
+}
+
+.info-card:hover {
+  border-color: #2c2c2c;
+  background: #0d0d0d;
+}
+
+.card-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.hours-list {
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #1a1a1a;
+}
+
+.entrance-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #aaa;
+  border-left: 2px solid #333;
+  padding-left: 0.75rem;
+}
+
+/* Buttons & Forms */
+button, .btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .btn:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+input, textarea, select {
+  width: 100%;
+  background: #121212;
+  border: 1px solid #262626;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  color: white;
+  font-size: 0.9rem;
+  transition: border 0.2s;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #444;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-message {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #9c9c9c;
+  text-align: center;
+}
+
+.trade-form {
+  background: #080808;
+  border: 1px solid #1f1f1f;
+  border-radius: 28px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+/* Catalog / Product Grid */
+.catalog-header {
+  margin-bottom: 2rem;
+}
+
+.catalog-header h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.inventory-count {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 2rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #aaa;
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: #080808;
+  border-radius: 20px;
+  border: 1px solid #1c1c1c;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: #333;
+}
+
+.product-img {
+  aspect-ratio: 1 / 1;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, #151515, #030303);
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.product-info {
+  padding: 1rem;
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.product-size {
+  font-size: 0.75rem;
+  color: #777;
+  font-family: monospace;
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-weight: 600;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.inquiry-btn {
+  display: block;
+  text-align: center;
+  background: #1a1a1a;
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  margin-top: 0.75rem;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.inquiry-btn:hover {
+  background: #2a2a2a;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.sneaker-card {
+  background: #080808;
+  border-radius: 20px;
+  border: 1px solid #1c1c1c;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.sneaker-card:hover {
+  transform: translateY(-4px);
+  border-color: #2c2c2c;
+}
+
+.view-all {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+.view-all a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #333;
+}
+
+.location-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem 0;
+  color: #bbbbbb;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .nav-links {
+    gap: 1rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .trade-form {
+    padding: 1.25rem;
+  }
+}
+
+/* ============================================ */
+/* PRODUCT DETAIL PAGE (STOCKX STYLE)           */
+/* ============================================ */
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin: 2rem 0;
+}
+
+.product-gallery {
+  background: #080808;
+  border-radius: 24px;
+  border: 1px solid #1c1c1c;
+  overflow: hidden;
+}
+
+.main-image {
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 30% 20%, #151515, #030303);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.thumbnail-strip {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid #1c1c1c;
+}
+
+.thumbnail {
+  width: 70px;
+  height: 70px;
+  background: #111;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  border: 1px solid #2a2a2a;
+  transition: all 0.2s;
+}
+
+.thumbnail:hover {
+  border-color: #555;
+}
+
+.product-info-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.product-title {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.product-subtitle {
+  font-size: 0.9rem;
+  color: #888;
+  font-family: monospace;
+}
+
+.price-section {
+  background: #0a0a0a;
+  border: 1px solid #1c1c1c;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+.price-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0.5rem 0;
+}
+
+.sizing-section {
+  background: #0a0a0a;
+  border: 1px solid #1c1c1c;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.size-btn {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.size-btn:hover {
+  border-color: white;
+  background: #252525;
+}
+
+.size-btn.selected {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+.condition-badge {
+  display: inline-block;
+  background: #1a3a1a;
+  color: #4caf50;
+  padding: 0.25rem 0.75rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.buy-now-btn {
+  background: white;
+  color: black;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  border-radius: 48px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+.details-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.details-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+}
+
+.details-label {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.details-value {
+  color: white;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .product-title {
+    font-size: 1.5rem;
+  }
+  
+  .price-value {
+    font-size: 2rem;
+  }
+}

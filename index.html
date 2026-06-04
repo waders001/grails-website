@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grails Inc. | Castleton Square Mall</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* PAGE-SPECIFIC CSS FOR INDEX.HTML ONLY */
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .sneaker-card {
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    
+    .sneaker-card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+    }
+    
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #151515, #030303);
+      font-size: 2rem;
+    }
+
+    /* Payment methods styling */
+    .payment-methods {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2a2a2a;
+    }
+    
+    .payment-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-bottom: 0.75rem;
+    }
+    
+    .payment-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    
+    .payment-icon {
+      background: #1a1a1a;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #ddd;
+      letter-spacing: 0.5px;
+      font-family: monospace;
+    }
+    
+    .payment-icon.visa { color: #1a1f71; background: #e8e8e8; }
+    .payment-icon.mastercard { color: #eb001b; background: #e8e8e8; }
+    .payment-icon.amex { color: #006fcf; background: #e8e8e8; }
+    .payment-icon.discover { color: #ff6000; background: #e8e8e8; }
+    .payment-icon.cash { color: #4caf50; background: #1a2a1a; }
+    .payment-icon.apple { color: #fff; background: #000; }
+    .payment-icon.google { color: #fff; background: #000; }
+
+    /* Phone number styling */
+    .phone-number {
+      margin-top: 0.75rem;
+      padding: 0.5rem;
+      background: #0d0d0d;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #1c1c1c;
+    }
+    
+    .phone-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    
+    .phone-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+    
+    .phone-link:hover {
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header will be injected here by global.js -->
+    
+    <div class="tag mono">📍 CASTLETON SQUARE MALL</div>
+    <h1>GRAILS <span style="font-weight: 300;">INC.</span></h1>
+    <div class="location-badge">
+      <span>✦ BUY / SELL / TRADE</span>
+      <span style="color:#333;">|</span>
+      <span>SNEAKER CONSIGNMENT</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <div class="card-title mono">HOURS</div>
+        <ul class="hours-list">
+          <li><span>MON – THU</span><span>10AM – 8PM</span></li>
+          <li><span>FRI – SAT</span><span>10AM – 9PM</span></li>
+          <li><span>SUN</span><span>11AM – 6PM</span></li>
+        </ul>
+        <div class="entrance-note">
+          ⚡ SOUTH ENTRANCE — between Underground by Journey's & FYE
+        </div>
+        
+        <!-- PHONE NUMBER SECTION -->
+        <div class="phone-number">
+          <span class="phone-label">📞 CALL US</span>
+          <a href="tel:+13175551234" class="phone-link">(317) 555-1234</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="card-title mono">LOCATION</div>
+        <p style="margin-bottom: 0.5rem;">6020 East 82nd Street<br>Indianapolis, IN 46250</p>
+        <p style="font-size: 0.8rem; color: #777;">Level 1 · Suite near FYE</p>
+        <div class="entrance-note" style="margin-top: 1rem;">
+          🧾 WALK-INS WELCOME · CASH & CREDIT
+        </div>
+        
+        <!-- PAYMENT METHODS SECTION -->
+        <div class="payment-methods">
+          <div class="payment-title">✧ WE ACCEPT ✧</div>
+          <div class="payment-icons">
+            <span class="payment-icon cash">💵 CASH</span>
+            <span class="payment-icon visa">VISA</span>
+            <span class="payment-icon mastercard">MC</span>
+            <span class="payment-icon amex">AMEX</span>
+            <span class="payment-icon discover">DISCOVER</span>
+            <span class="payment-icon apple">🍎 PAY</span>
+            <span class="payment-icon google">📱 PAY</span>
+          </div>
+          <div style="font-size: 0.7rem; color: #666; margin-top: 0.75rem;">
+            ✦ afterpay · klarna · sezzle (in-store only)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+      <div class="tag mono">✦ FEATURED DROPS</div>
+      <div class="view-all"><a href="catalog.html">VIEW FULL CATALOG →</a></div>
+    </div>
+
+    <div class="featured-grid">
+      <!-- Air Jordan 4 Black Cat - Size 12 -->
+      <div class="sneaker-card" onclick="location.href='product.html?id=black-cat-12'">
+        <div class="sneaker-img">
+          <div class="img-placeholder">🥷</div>
+        </div>
+        <div class="sneaker-info">
+          <div class="sneaker-name">Air Jordan 4 "Black Cat"</div>
+          <div class="sneaker-price">size 12 · $315</div>
+        </div>
+      </div>
+      
+      <!-- Yeezy 350 V2 Onyx - Size 9.5 -->
+      <div class="sneaker-card" onclick="location.href='product.html?id=yeezy-onyx-9.5'">
+        <div class="sneaker-img">
+          <div class="img-placeholder">🐉</div>
+        </div>
+        <div class="sneaker-info">
+          <div class="sneaker-name">Yeezy 350 V2 "Onyx"</div>
+          <div class="sneaker-price">size 9.5 · $265</div>
+        </div>
+      </div>
+      
+      <!-- New Balance 990v6 - Size 10.5 -->
+      <div class="sneaker-card" onclick="location.href='product.html?id=nb-990v6-10.5'">
+        <div class="sneaker-img">
+          <div class="img-placeholder">🎨</div>
+        </div>
+        <div class="sneaker-info">
+          <div class="sneaker-name">New Balance 990v6 "Grey"</div>
+          <div class="sneaker-price">size 10.5 · $185</div>
+        </div>
+      </div>
+      
+      <!-- Travis Scott AJ1 Low - Size 9 -->
+      <div class="sneaker-card" onclick="location.href='product.html?id=travis-9'">
+        <div class="sneaker-img">
+          <div class="img-placeholder">🔥</div>
+        </div>
+        <div class="sneaker-info">
+          <div class="sneaker-name">Air Jordan 1 Low "Olive"</div>
+          <div class="sneaker-price">size 9 · $520</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="sell-trade" class="trade-form">
+      <div class="tag mono" style="margin-bottom: 0.25rem;">✦ SELL / TRADE</div>
+      <h2 style="font-size: 1.7rem; font-weight: 500; margin-bottom: 1rem;">got deadstock or used heat?</h2>
+      <p style="color: #aaa; margin-bottom: 1.5rem; max-width: 500px;">Fill out the form and we'll get back to you within 24h. Walk-ins also welcome.</p>
+
+      <form id="contactForm">
+        <div class="form-group"><input type="text" id="name" placeholder="NAME" required></div>
+        <div class="form-group"><input type="email" id="email" placeholder="EMAIL" required></div>
+        <div class="form-group"><input type="tel" id="phone" placeholder="PHONE (optional)"></div>
+        <div class="form-group">
+          <select id="inquiryType">
+            <option value="sell">I want to SELL sneakers</option>
+            <option value="trade">I want to TRADE</option>
+            <option value="general">General question / stock check</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea id="message" rows="3" placeholder="Which shoes? Condition? Size? (ex: AJ4 Black Cat, sz12, DS)" required></textarea></div>
+        <button type="submit">↝ SEND INQUIRY</button>
+        <div id="formFeedback" class="form-message"></div>
+      </form>
+    </div>
+
+    <!-- Footer will be injected here by global.js -->
+  </div>
+
+  <script src="global.js"></script>
+  <script>
+    // Homepage-specific form handler
+    const form = document.getElementById('contactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          feedbackDiv.innerHTML = '❌ please fill in name, email, and shoe details.';
+          feedbackDiv.style.color = '#ff8888';
+          return;
+        }
+
+        const submitBtn = form.querySelector('button');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '✧ SENDING ...';
+
+        setTimeout(() => {
+          feedbackDiv.innerHTML = `✓ thanks ${name}. a Grails team member will reply within 24h.`;
+          feedbackDiv.style.color = '#aaaaaa';
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }, 800);
+      });
+    }
+  </script>
+</body>
+</html>
